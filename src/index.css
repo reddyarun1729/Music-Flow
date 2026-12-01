@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --mf-bg: #f6f6fb;
+    --mf-surface: #ffffff;
+    --mf-surface-elevated: #eeeef7;
+    --mf-border: rgba(15, 15, 30, 0.08);
+    --mf-text: #11111b;
+    --mf-text-muted: #5a5a72;
+    --mf-glass: rgba(255, 255, 255, 0.78);
+    --mf-accent: #7c3aed;
+    --mf-accent-pink: #ec4899;
+  }
+
+  .dark {
+    --mf-bg: #07070b;
+    --mf-surface: #101018;
+    --mf-surface-elevated: #181824;
+    --mf-border: rgba(255, 255, 255, 0.08);
+    --mf-text: #f5f5fa;
+    --mf-text-muted: #9898b0;
+    --mf-glass: rgba(16, 16, 26, 0.76);
+    --mf-accent: #8b5cf6;
+    --mf-accent-pink: #ec4899;
+  }
+
+  html,
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--mf-bg);
+    color: var(--mf-text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.55);
+}
+
+/* Hide scrollbar for horizontal mobile carousels while keeping scroll functional */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphism helper */
+.glass-panel {
+  background: var(--mf-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--mf-border);
+}
+
+/* Equalizer bar animation for currently playing indicator */
+@keyframes mf-eq {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: mf-eq 0.9s ease-in-out infinite;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 0.2s;
+  animation-duration: 0.75s;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 0.45s;
+  animation-duration: 1.05s;
+}
+
+.eq-bar:nth-child(4) {
+  animation-delay: 0.15s;
+  animation-duration: 0.85s;
+}
+
+/* Range slider reset for custom progress & volume bars */
+input[type='range'].mf-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].mf-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].mf-range:hover::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
